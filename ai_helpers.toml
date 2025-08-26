@@ -1,0 +1,42 @@
+# AI Helper Scripts Configuration
+# Configuration for AI API providers used by the Book Expert System
+
+[grok]
+api_key_variable = "GROK_API_KEY"
+# Use Grok 3 for file analysis - balanced quality and conciseness
+models = ["grok-3", "grok-3-mini"]
+max_tokens = 2048
+temperature = 0.6
+top_p = 0.9
+timeout = 60
+api_url = "https://api.x.ai/v1/chat/completions"
+description = "Grok 3 for concise, insightful code analysis on files with lint issues."
+
+[gemini]
+api_key_variable = "GEMINI_API_KEY"
+# Use 2.5 Flash first, fallback to Flash Lite
+models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+max_tokens = 2048
+temperature = 0.6
+top_p = 0.95
+timeout = 60
+api_url = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+description = "Gemini 2.5 Flash for fast, comprehensive analysis of files with lint issues."
+
+[cerebras]
+api_key_variable = "CEREBRAS_API_KEY"
+# Use sparingly - tends to produce verbose reports
+models = ["gpt-oss-120b", "qwen-3-coder-480b", "qwen-3-32b", "llama-3.3-70b"]
+max_tokens = 8192
+temperature = 0.6
+top_p = 0.95
+timeout = 60
+api_url = "https://api.cerebras.ai/v1/chat/completions"
+description = "Fast but verbose code analysis. Use when speed is critical but expect longer reports."
+
+[defaults]
+retry_count = 3
+retry_delay = 2
+log_requests = false
+save_responses = false
+response_dir = "./logs/ai_responses"
